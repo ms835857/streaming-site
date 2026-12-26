@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 function AboutUs() {
   return (
-    <motion.div 
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="about-page glass"
@@ -29,7 +29,7 @@ function AboutUs() {
         .about-item { padding: 2rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--glass-border); }
         .about-item h3 { margin-bottom: 1rem; }
       `}</style>
-    </motion.div>
+    </Motion.div>
   );
 }
 

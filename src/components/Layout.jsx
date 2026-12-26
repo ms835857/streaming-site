@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
 function Layout({ children }) {
@@ -43,7 +43,7 @@ function Layout({ children }) {
       {/* Premium Sticky Header */}
       <header className={`fixed-header ${isScrolled ? 'scrolled glass' : ''}`}>
         <div className="container header-content">
-          <motion.div 
+          <Motion.div
             className="logo"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -51,7 +51,7 @@ function Layout({ children }) {
             <Link to="/">
               <span className="text-gold">ANIME</span><span className="text-white">VERSE</span>
             </Link>
-          </motion.div>
+          </Motion.div>
 
           <nav className="desktop-nav">
             <ul className="nav-list">
@@ -102,7 +102,7 @@ function Layout({ children }) {
       {/* Main Content with Entrance Animation */}
       <main className="main-viewport">
         <AnimatePresence mode="wait">
-          <motion.div
+          <Motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -111,7 +111,7 @@ function Layout({ children }) {
             className="content-container container"
           >
             {children}
-          </motion.div>
+          </Motion.div>
         </AnimatePresence>
       </main>
 

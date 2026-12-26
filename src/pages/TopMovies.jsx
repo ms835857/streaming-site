@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import api from '../api';
 
@@ -35,25 +35,25 @@ function TopMovies() {
         <p className="subtitle">The highest grossing and most acclaimed movies of the decade.</p>
       </section>
 
-      <motion.div 
+      <Motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="grid-container"
       >
         {topMovies.map((movie, index) => (
-          <motion.div 
-            key={movie.id} 
+          <Motion.div
+            key={movie.id}
             whileHover={{ scale: 1.02 }}
             className="anime-card-modern glass ranking-card"
           >
             <div className="rank-tag" style={{background: '#8B0000', color: 'white'}}>#{index + 1}</div>
             <div className="card-top">
-               <img src={`/${movie.top_movie_image}`} alt={movie.top_movie_name} className="card-img" />
+               <img src={`${import.meta.env.BASE_URL}${movie.top_movie_image}`} alt={movie.top_movie_name} className="card-img" />
             </div>
             <div className="card-body">
               <h3>{movie.top_movie_name}</h3>
               <p className="description">{movie.top_movie_description}</p>
-              
+
               <div className="stats-row">
                  <div className="stat">
                     <span className="label">IMDb Rating</span>
@@ -69,9 +69,9 @@ function TopMovies() {
                  Experience Cinema
               </Link>
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
-      </motion.div>
+      </Motion.div>
 
       <style>{`
         .ranking-card { position: relative; border: 1px solid rgba(139, 0, 0, 0.2); overflow: hidden; height: 100%; display: flex; flex-direction: column; }

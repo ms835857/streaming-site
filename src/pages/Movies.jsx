@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import api from '../api';
 
@@ -51,6 +51,8 @@ function Movies() {
     visible: { scale: 1, opacity: 1 }
   };
 
+  if (loading) return <p role="status">Loading…</p>;
+
   return (
     <div className="discovery-page">
       <section className="page-header">
@@ -59,21 +61,21 @@ function Movies() {
       </section>
 
       <div className="discovery-layout">
-        <motion.main 
+        <Motion.main
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="grid-container"
         >
           {movies.map(movie => (
-            <motion.div 
-              key={movie.id} 
+            <Motion.div
+              key={movie.id}
               variants={cardVariants}
               whileHover={{ y: -10 }}
               className="anime-card-modern glass glow-card"
             >
               <div className="card-top">
-                <img src={`/${movie.movie_image_path}`} alt={movie.movie_title} className="card-img" />
+                <img src={`${import.meta.env.BASE_URL}${movie.movie_image_path}`} alt={movie.movie_title} className="card-img" />
                 <div className="card-badge" style={{background: '#b22222'}}>{movie.movie_genre.split(',')[0]}</div>
               </div>
               <div className="card-body">
@@ -82,9 +84,9 @@ function Movies() {
                 <div className="meta-info">
                    <span><i className="far fa-star"></i> HD 4K</span>
                    {isLoggedIn && (
-                     <button 
-                       onClick={() => addToWatchlist(movie.id)} 
-                       className="icon-btn-watchlist" 
+                     <button
+                       onClick={() => addToWatchlist(movie.id)}
+                       className="icon-btn-watchlist"
                        title="Add to Watchlist"
                      >
                         <i className="fas fa-bookmark"></i>
@@ -95,26 +97,26 @@ function Movies() {
                   Stream Movie <i className="fas fa-play-circle"></i>
                 </Link>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
-        </motion.main>
+        </Motion.main>
 
         <aside className="side-panel glass">
           <h2 className="panel-title text-gold">Most Watched</h2>
           <div className="trending-list">
             {trending.map(item => (
-              <motion.div 
-                key={item.trending_movie_rank} 
+              <Motion.div
+                key={item.trending_movie_rank}
                 whileHover={{ x: 5 }}
                 className="trending-item"
               >
                 <div className="rank">#{item.trending_movie_rank}</div>
-                <img src={`/${item.trending_movie_image}`} alt={item.trending_movie_name} className="mini-thumb" />
+                <img src={`${import.meta.env.BASE_URL}${item.trending_movie_image}`} alt={item.trending_movie_name} className="mini-thumb" />
                 <div className="item-text">
                    <h4>{item.trending_movie_name}</h4>
                    <Link to={item.watch_nowlink} className="mini-link">Watch Trailer →</Link>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </aside>

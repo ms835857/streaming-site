@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import api from '../api';
 
@@ -23,7 +23,6 @@ const AnimatedCount = ({ finalCount }) => {
 
 function TopAnime() {
   const [topAnime, setTopAnime] = useState([]);
-  const isLoggedIn = localStorage.getItem('token') !== null;
 
   useEffect(() => {
     api.getTopAnime().then(setTopAnime).catch(console.error);
@@ -36,25 +35,25 @@ function TopAnime() {
         <p className="subtitle">The greatest masterpieces as ranked by the global community.</p>
       </section>
 
-      <motion.div 
+      <Motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="grid-container"
       >
         {topAnime.map((anime, index) => (
-          <motion.div 
-            key={anime.id} 
+          <Motion.div
+            key={anime.id}
             whileHover={{ scale: 1.02 }}
             className="anime-card-modern glass ranking-card"
           >
             <div className="rank-tag">#{index + 1}</div>
             <div className="card-top">
-               <img src={`/${anime.top_anime_image}`} alt={anime.top_anime_name} className="card-img" />
+               <img src={`${import.meta.env.BASE_URL}${anime.top_anime_image}`} alt={anime.top_anime_name} className="card-img" />
             </div>
             <div className="card-body">
               <h3>{anime.top_anime_name}</h3>
               <p className="description">{anime.top_anime_description}</p>
-              
+
               <div className="stats-row">
                  <div className="stat">
                     <span className="label">Likes</span>
@@ -70,9 +69,9 @@ function TopAnime() {
                  Stream Masterpiece
               </Link>
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
-      </motion.div>
+      </Motion.div>
 
       <style>{`
         .ranking-card { position: relative; border: 1px solid rgba(255, 215, 0, 0.1); overflow: hidden; height: 100%; display: flex; flex-direction: column; }
