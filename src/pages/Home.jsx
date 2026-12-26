@@ -50,7 +50,7 @@ function Home() {
                 <h3>ANIME</h3>
                 <p>Discover high-octane action and emotional storytelling.</p>
               </div>
-              <img src="/animes.jpg" alt="Anime" className="card-bg-img" />
+              <img src={import.meta.env.BASE_URL + "animes.jpg"} alt="Anime" className="card-bg-img" />
             </Link>
           </motion.div>
 
@@ -64,7 +64,7 @@ function Home() {
                 <h3>MOVIES</h3>
                 <p>Experience the latest blockbusters and timeless classics.</p>
               </div>
-              <img src="/movies.jpg" alt="Movie" className="card-bg-img" />
+              <img src={import.meta.env.BASE_URL + "movies.jpg"} alt="Movie" className="card-bg-img" />
             </Link>
           </motion.div>
         </div>

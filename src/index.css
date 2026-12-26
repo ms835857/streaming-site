@@ -122,3 +122,21 @@ button {
   box-shadow: 0 0 20px var(--accent-glow);
   border-color: var(--accent);
 }
+
+@media (max-width: 900px) {
+  #root .layout-root { padding-top: 0; }
+  #root .fixed-header { position: relative; height: auto; }
+  #root .header-content, #root .nav-list {
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  #root .header-content { padding: 1rem; }
+  #root .nav-list { position: relative; }
+  #root .dropdown-parent, #root .nav-item { position: static; }
+  #root .dropdown-menu { left: 50%; transform: translateX(-50%); }
+  #root .hero-actions { flex-wrap: wrap; gap: 1rem; }
+  #root .footer-grid, #root .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+  #root .categories-grid { grid-template-columns: minmax(0, 1fr); }
+  #root .quote-section { padding: 2rem 1rem; }
+}

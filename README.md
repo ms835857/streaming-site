@@ -1,16 +1,19 @@
-# React + Vite
+# AnimeVerse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AnimeVerse is a browser-based movie and anime catalogue. Explore rankings, open title details and try a watchlist. The sample catalogue and account state use local storage in this browser.
 
-Currently, two official plugins are available:
+**Built with React, React Router and Vite**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+Run `npm ci`, then `npm run dev`. Open the printed URL under `/streaming-site/`. Run `npm run build` to create the production bundle.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Do not publish third-party media or assume a live streaming service. Test with authorised fixtures.
 
-## Expanding the ESLint configuration
+## Project guide
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+[Project brief](PRD.md) · [Run locally](docs/RUNBOOK.md) · [Architecture](docs/ARCHITECTURE.md) · [Review status](PROJECT_STATUS.md)
+
+[Desktop preview](docs/media/desktop.png) · [Phone preview](docs/media/phone.png)
+
+![Browse categories → Inspect a title → Open the watchlist](docs/media/workflow.png)
