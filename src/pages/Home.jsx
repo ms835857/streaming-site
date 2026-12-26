@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 function Home() {
   const containerVariants = {
@@ -16,7 +16,7 @@ function Home() {
   };
 
   return (
-    <motion.div 
+    <Motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -24,23 +24,23 @@ function Home() {
     >
       {/* Hero Section */}
       <section className="hero-section text-center">
-        <motion.h1 variants={itemVariants} className="hero-title">
+        <Motion.h1 variants={itemVariants} className="hero-title">
           Explore Your <span className="text-gold">Universe</span>
-        </motion.h1>
-        <motion.p variants={itemVariants} className="hero-subtitle">
+        </Motion.h1>
+        <Motion.p variants={itemVariants} className="hero-subtitle">
           The ultimate destination for anime enthusiasts and cinephiles. Discover over 100+ curated titles.
-        </motion.p>
-        <motion.div variants={itemVariants} className="hero-actions">
+        </Motion.p>
+        <Motion.div variants={itemVariants} className="hero-actions">
            <Link to="/anime" className="btn-main glass">Browse Anime</Link>
            <Link to="/movies" className="btn-outline">Watch Movies</Link>
-        </motion.div>
+        </Motion.div>
       </section>
-      
+
       {/* Categories Grid */}
       <section className="categories-section">
-        <motion.h2 variants={itemVariants} className="section-heading text-center">Featured Categories</motion.h2>
+        <Motion.h2 variants={itemVariants} className="section-heading text-center">Featured Categories</Motion.h2>
         <div className="categories-grid">
-          <motion.div 
+          <Motion.div
             variants={itemVariants}
             whileHover={{ scale: 1.05, y: -10 }}
             className="category-card anime-box glass glow-card"
@@ -50,11 +50,11 @@ function Home() {
                 <h3>ANIME</h3>
                 <p>Discover high-octane action and emotional storytelling.</p>
               </div>
-              <img src="/animes.jpg" alt="Anime" className="card-bg-img" />
+              <img src={import.meta.env.BASE_URL + "animes.jpg"} alt="Anime" className="card-bg-img" />
             </Link>
-          </motion.div>
+          </Motion.div>
 
-          <motion.div 
+          <Motion.div
             variants={itemVariants}
             whileHover={{ scale: 1.05, y: -10 }}
             className="category-card movie-box glass glow-card"
@@ -64,18 +64,18 @@ function Home() {
                 <h3>MOVIES</h3>
                 <p>Experience the latest blockbusters and timeless classics.</p>
               </div>
-              <img src="/movies.jpg" alt="Movie" className="card-bg-img" />
+              <img src={import.meta.env.BASE_URL + "movies.jpg"} alt="Movie" className="card-bg-img" />
             </Link>
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
 
       {/* Featured Quote */}
       <section className="quote-section glass text-center">
-        <motion.div variants={itemVariants}>
+        <Motion.div variants={itemVariants}>
            <p className="quote-text">"Imagination is the only weapon in the war against reality."</p>
            <span className="quote-author">— AnimeVerse Community</span>
-        </motion.div>
+        </Motion.div>
       </section>
 
       <style>{`
@@ -174,7 +174,7 @@ function Home() {
           .category-card { height: 400px; }
         }
       `}</style>
-    </motion.div>
+    </Motion.div>
   );
 }
 

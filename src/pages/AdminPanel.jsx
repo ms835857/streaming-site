@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../api';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 
 function AdminPanel() {
   const [data, setData] = useState({
@@ -87,6 +87,8 @@ function AdminPanel() {
     }
   };
 
+  if (loading) return <p role="status">Loading…</p>;
+
   return (
     <div className="admin-root container">
       <header className="page-header">
@@ -149,13 +151,13 @@ function AdminPanel() {
       {/* Form Modal */}
       <AnimatePresence>
         {modalOpen && (
-          <motion.div 
+          <Motion.div
             className="modal-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <motion.div 
+            <Motion.div
               className="modal-content glass"
               initial={{ y: 50, scale: 0.9 }}
               animate={{ y: 0, scale: 1 }}
@@ -173,8 +175,8 @@ function AdminPanel() {
                   <button type="button" className="btn-cancel" onClick={() => setModalOpen(false)}>Cancel</button>
                 </div>
               </form>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

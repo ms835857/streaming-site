@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import api from '../api';
 
 function Register() {
@@ -34,39 +34,39 @@ function Register() {
 
   return (
     <div className="auth-wrapper glass">
-      <motion.div 
+      <Motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         className="auth-card"
       >
         <h1 className="text-gold">Create Account</h1>
-        <p className="subtitle">Join the elite community of anime lovers.</p>
-        
+        <p className="subtitle">Local demo only. Use fictional details and a throwaway password. Data is stored in this browser.</p>
+
         <form onSubmit={handleRegister} className="auth-form">
           <div className="input-group">
             <label>Username</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               placeholder="Pick a unique name"
-              value={username} 
-              onChange={(e) => setUsername(e.target.value)} 
-              required 
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
             />
           </div>
           <div className="input-group">
             <label>Password</label>
-            <input 
-              type="password" 
+            <input
+              type="password"
               placeholder="••••••••"
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
-          
-          {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="error-msg">{error}</motion.p>}
-          {success && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="success-msg">{success}</motion.p>}
-          
+
+          {error && <Motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="error-msg">{error}</Motion.p>}
+          {success && <Motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="success-msg">{success}</Motion.p>}
+
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Creating Account...' : 'Continue'}
           </button>
@@ -75,7 +75,7 @@ function Register() {
         <div className="auth-footer">
           <p>Already have a universe? <Link to="/login" className="text-gold">Login here</Link></p>
         </div>
-      </motion.div>
+      </Motion.div>
 
       <style>{`
         .auth-wrapper {

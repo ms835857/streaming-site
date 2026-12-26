@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import api from '../api';
 
 function Watchlist() {
@@ -38,6 +38,8 @@ function Watchlist() {
     return item.movie_id !== null;
   });
 
+  if (loading) return <p role="status">Loading…</p>;
+
   return (
     <div className="discovery-page">
       <section className="page-header">
@@ -46,13 +48,13 @@ function Watchlist() {
       </section>
 
       <div className="tab-control glass">
-         <button 
+         <button
            className={tab === 'anime' ? 'tab-btn active' : 'tab-btn'}
            onClick={() => setSearchParams({ tab: 'anime' })}
          >
            Anime Library
          </button>
-         <button 
+         <button
            className={tab === 'movie' ? 'tab-btn active' : 'tab-btn'}
            onClick={() => setSearchParams({ tab: 'movie' })}
          >
@@ -60,20 +62,19 @@ function Watchlist() {
          </button>
       </div>
 
-      <motion.div 
+      <Motion.div
         layout
         className="grid-container"
       >
         <AnimatePresence mode="popLayout">
           {filteredItems.length > 0 ? filteredItems.map(item => {
             const title = item.anime_title || item.movie_name;
-            const desc = item.anime_discription || item.movie_description;
             const img = item.anime_image || item.movie_image;
             const watchlink = item.anime_watchlink || item.movie_watchlink;
 
             return (
-              <motion.div 
-                key={item.watchlist_entry_id} 
+              <Motion.div
+                key={item.watchlist_entry_id}
                 layout
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -81,7 +82,7 @@ function Watchlist() {
                 className="anime-card-modern glass"
               >
                 <div className="card-top">
-                  <img src={img || 'images/placeholder.png'} alt={title} className="card-img" />
+                  <img src={import.meta.env.BASE_URL + (img || 'animes.jpg')} alt={title} className="card-img" />
                 </div>
                 <div className="card-body">
                   <Link to={tab === 'anime' ? '/anime' : '/movies'} className="card-title-link">
@@ -89,8 +90,8 @@ function Watchlist() {
                   </Link>
                   <div className="meta-info">
                     <span>Added: {new Date(item.added_at).toISOString().split('T')[0]}</span>
-                    <button 
-                      onClick={() => handleRemove(item.watchlist_entry_id)} 
+                    <button
+                      onClick={() => handleRemove(item.watchlist_entry_id)}
                       className="btn-remove"
                       title="Remove"
                     >
@@ -101,10 +102,10 @@ function Watchlist() {
                     Stream Now
                   </Link>
                 </div>
-              </motion.div>
+              </Motion.div>
             );
           }) : (
-            <motion.div 
+            <Motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="empty-state glass text-center"
@@ -112,10 +113,10 @@ function Watchlist() {
               <i className="fas fa-folder-open"></i>
               <p>Your {tab} collection is currently empty.</p>
               <Link to={tab === 'anime' ? '/anime' : '/movies'} className="text-gold">Browse Highlights →</Link>
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </Motion.div>
 
       <style>{`
         .tab-control {

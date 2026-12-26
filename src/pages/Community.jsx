@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 function Community() {
   const activities = [
@@ -9,7 +9,7 @@ function Community() {
   ];
 
   return (
-    <motion.div 
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="community-page container"
@@ -18,7 +18,7 @@ function Community() {
         <main className="glass" style={{padding: '3rem', borderRadius: 'var(--radius-lg)'}}>
            <h1 className="text-gold">Community Hub</h1>
            <p className="subtitle">See what your fellow enthusiasts are discovering.</p>
-           
+
            <div className="activity-feed">
              {activities.map(item => (
                 <div key={item.id} className="activity-card glass glow-card">
@@ -48,7 +48,7 @@ function Community() {
         .activity-text p { font-size: 0.95rem; text-align: left; color: white !important; }
         .activity-text small { color: var(--text-muted); }
       `}</style>
-    </motion.div>
+    </Motion.div>
   );
 }
 
